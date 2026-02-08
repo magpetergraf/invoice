@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rechnung – Haftpflichtversicherungsprämie</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="issuer">
+          <div class="issuer-name">Rechnungszentrale</div>
+          <div class="issuer-line">Lokale App für Haftpflichtprämien</div>
+          <div class="issuer-line">Status: Entwurf öffnen (Standard)</div>
+        </div>
+        <div class="invoice-meta">
+          <div class="invoice-title">Startseite</div>
+          <div class="meta-row"><span>Letzter Lauf</span><strong>–</strong></div>
+          <div class="meta-row"><span>Offene Entwürfe</span><strong>0</strong></div>
+          <div class="meta-row"><span>Version</span><strong>0.1</strong></div>
+        </div>
+      </header>
+
+      <section class="addresses">
+        <div class="recipient">
+          <div class="section-title">1. Kontakte importieren</div>
+          <div class="recipient-line">CSV mit Vorname, Nachname, Adresse, UID, E-Mail, Telefon, Karrierestufe.</div>
+          <div class="button-row">
+            <label class="button" for="csv-upload">CSV hochladen</label>
+            <input id="csv-upload" type="file" accept=".csv" />
+          </div>
+        </div>
+        <div class="details">
+          <div class="section-title">2. Prämien je Karrierestufe</div>
+          <div class="detail-row"><span>Währung</span><strong>EUR</strong></div>
+          <div class="detail-row"><span>Abrechnung</span><strong>halbjährlich</strong></div>
+          <div class="detail-row"><span>USt</span><strong>frei definierbar</strong></div>
+        </div>
+      </section>
+
+      <section class="items">
+        <div class="section-title">Kontaktdaten (Datenbankansicht)</div>
+        <div class="table-actions">
+          <button class="button" id="add-contact" type="button">Kontakt hinzufügen</button>
+          <button class="button button-ghost" id="save-contacts" type="button">Änderungen speichern</button>
+        </div>
+        <div class="table-toolbar">
+          <label class="toolbar-field">
+            Suche
+            <input class="input" id="contact-search" type="text" placeholder="Name, UID, E-Mail, Telefon, Adresse..." />
+          </label>
+          <label class="toolbar-field">
+            Karrierestufe
+            <select class="input" id="career-filter"></select>
+          </label>
+          <div class="toolbar-buttons">
+            <button class="button button-ghost" id="sort-lastname" type="button">Nachname</button>
+            <button class="button button-ghost" id="sort-career" type="button">Karrierestufe</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Vorname</th>
+                <th>Nachname</th>
+                <th>Adresse</th>
+                <th>UID</th>
+                <th>E-Mail</th>
+                <th>Telefon</th>
+                <th>Karrierestufe</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="contacts-body"></tbody>
+          </table>
+        </div>
+        <div class="table-pagination">
+          <button class="button button-ghost" id="contacts-prev" type="button">Zurück</button>
+          <div class="pagination-info" id="contacts-page-info">Seite 1 von 1</div>
+          <button class="button button-ghost" id="contacts-next" type="button">Weiter</button>
+        </div>
+      </section>
+
+      <section class="items">
+        <div class="items-header">
+          <div>#</div>
+          <div>Karrierestufe</div>
+          <div>Prämie pro Halbjahr (EUR)</div>
+          <div>USt %</div>
+          <div>Aktiv</div>
+        </div>
+        <div id="career-levels-body"></div>
+        <div class="table-actions">
+          <button class="button button-ghost" id="add-career-level" type="button">Karrierestufe hinzufügen</button>
+        </div>
+      </section>
+
+      <section class="note">
+        <div class="section-title">3. Rechnungsdaten</div>
+        <div class="form-grid">
+          <label>
+            Firma
+            <input class="input" id="issuer-name" type="text" value="EFS-AG" />
+          </label>
+          <label>
+            Adresse
+            <input class="input" id="issuer-address" type="text" value="Faberstr. 10, 5020 Salzburg" />
+          </label>
+          <label>
+            UID
+            <input class="input" id="issuer-uid" type="text" value="ATU1233333333" />
+          </label>
+          <label>
+            Start-Rechnungsnummer
+            <input class="input" id="invoice-start-number" type="text" placeholder="2025-0001" />
+          </label>
+          <label>
+            Rechnungstext
+            <textarea class="input" id="invoice-text" rows="6">Wir verrechnen die halbjährliche Haftpflichtversicherungsprämie gemäß Ihrer Karrierestufe und ersuchen um Überweisung auf unser Bankkonto IBAN AT12 4523 0000 2345 BIC ZBXYZR
+Vielen Dank!
+Ihre EFS-AG</textarea>
+          </label>
+          <label>
+            E-Mail-Text
+            <textarea class="input" id="email-text" rows="6">Lieber Vertriebspartner!
+Anbei dürfen wir Ihnen Ihre Haftpflichtprämie in Rechnung stellen.
+Herzlichen Dank!
+Mit freundlichen Grüßen
+Ihre EFS-AG</textarea>
+          </label>
+          <label>
+            USt %
+            <input class="input input-small" id="invoice-vat" type="text" placeholder="0" />
+          </label>
+          <label>
+            Halbjahr
+            <select class="input input-small" id="invoice-half-year">
+              <option value="H1">1. Halbjahr</option>
+              <option value="H2">2. Halbjahr</option>
+            </select>
+          </label>
+          <label>
+            Jahr
+            <input class="input input-small" id="invoice-year" type="text" />
+          </label>
+          <label>
+            Fällig in Tagen
+            <input class="input input-small" id="invoice-due-days" type="text" placeholder="14" />
+          </label>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button class="button" id="create-invoices" type="button">Rechnungen vorbereiten</button>
+      </section>
+
+      <section class="items" id="drafts-section">
+        <div class="section-title">Rechnungsentwürfe</div>
+        <div class="recipient-line" id="drafts-empty">Keine Entwürfe vorhanden.</div>
+        <div class="table-toolbar">
+          <label class="toolbar-field">
+            Status
+            <select class="input" id="draft-status-filter">
+              <option value="all">Alle</option>
+              <option value="open">Offen</option>
+              <option value="done">Erledigt</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-actions">
+          <button class="button button-ghost" id="open-pdf-folder" type="button">PDF-Ordner öffnen</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kontakt</th>
+                <th>Karrierestufe</th>
+                <th>Prämie</th>
+                <th>E-Mail</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="drafts-body"></tbody>
+          </table>
+        </div>
+        <div class="table-pagination">
+          <button class="button button-ghost" id="drafts-prev" type="button">Zurück</button>
+          <div class="pagination-info" id="drafts-page-info">Seite 1 von 1</div>
+          <button class="button button-ghost" id="drafts-next" type="button">Weiter</button>
+        </div>
+      </section>
+
+    </div>
+  </body>
+</html>
