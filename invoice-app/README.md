@@ -1,7 +1,23 @@
-# Tauri + Vanilla
+# Invoice (Tauri)
 
-This template should help get you started developing with Tauri in vanilla HTML, CSS and Javascript.
+Cross-platform desktop app (macOS + Windows) built with Tauri and vanilla HTML/CSS/JS.
 
-## Recommended IDE Setup
+## Development
+Run:
+`npm install`
+`npm run tauri dev`
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+## Build
+Run:
+`npm run tauri build`
+
+## Windows Requirements
+Install:
+Visual Studio Build Tools (C++ workload)
+Rust (rustup)
+WebView2 Runtime (usually present on Windows 10/11)
+
+## macOS Requirements
+Install:
+Xcode Command Line Tools
+Rust (rustup)

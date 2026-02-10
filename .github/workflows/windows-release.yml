@@ -1,0 +1,47 @@
+name: Windows Release Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "invoice-app/**"
+      - ".github/workflows/windows-release.yml"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: invoice-app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: invoice-app/package-lock.json
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Windows Installer
+        run: npm run tauri build -- --bundles msi,nsis
+
+      - name: Upload Windows Bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: invoice-windows-bundles
+          path: |
+            invoice-app/src-tauri/target/release/bundle/msi/*.msi
+            invoice-app/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error

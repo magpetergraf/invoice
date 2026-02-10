@@ -342,8 +342,9 @@ fn open_mailto(url: String) -> Result<(), String> {
             Err("Mail-Client konnte nicht geöffnet werden.".to_string())
         }
     } else if cfg!(target_os = "windows") {
-        let status = Command::new("cmd")
-            .args(["/c", "start", "", &url])
+        let script = format!("Start-Process -FilePath \"{}\"", escape_powershell(&url));
+        let status = Command::new("powershell")
+            .args(["-NoProfile", "-Command", &script])
             .status()
             .map_err(|e| e.to_string())?;
         if status.success() {
@@ -751,7 +752,7 @@ fn escape_applescript(value: &str) -> String {
 }
 
 fn escape_powershell(value: &str) -> String {
-    value.replace('"', "`\"")
+    value.replace('`', "``").replace('"', "`\"")
 }
 
 fn text(
